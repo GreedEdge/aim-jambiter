@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aim Jambiter</title>
+  <style>
+    :root{
+      --primary:#0b63f6;
+      --secondary:#0ec5a3;
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#1f2937;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 25px;
+    }
+
+    .container { padding: 20px; }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .option {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      background: #eef4ff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .option:hover { background: #dbe7ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 Aim Jambiter</h1>
+  <p>Practice Smart. Score High in JAMB.</p>
+</header>
+
+<div class="container">
+  <button class="btn" onclick="startQuiz()">Start Mathematics Quiz</button>
+
+  <div class="quiz-box" id="quizBox">
+    <h3 id="question">Question appears here</h3>
+    <div id="options"></div>
+    <p id="score"></p>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "If 2x + 3 = 11, find x",
+      options: ["2","3","4","5"],
+      answer: "4"
+    },
+    {
+      q: "What is 5 × 6?",
+      options: ["11","30","20","25"],
+      answer: "30"
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+
+  function startQuiz(){
+    document.getElementById("quizBox").style.display = "block";
+    loadQuestion();
+  }
+
+  function loadQuestion(){
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+      const btn = document.createElement("div");
+      btn.innerText = opt;
+      btn.className = "option";
+      btn.onclick = () => checkAnswer(opt);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected){
+    if(selected === questions[current].answer){
+      score++;
+    }
+
+    current++;
+
+    if(current < questions.length){
+      loadQuestion();
+    } else {
+      document.getElementById("question").innerText = "Quiz Finished!";
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("score").innerText = "Your Score: " + score;
+    }
+  }
+</script>
+
+</body>
+</html>
